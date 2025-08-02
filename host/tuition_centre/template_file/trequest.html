@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="container" style="height:auto;width:1300px;background-color:#F0FFFF;opacity:0.8"><br><br>
+    <table class="table table-bordered table-sm">
+        <thead>
+        <th><b>Name</b></th>
+        <th><b>Photo</b></th>
+        <th><b>CV</b></th>
+        <th><b>Qualification</b></th>
+        <th><b>Action</b></th>
+        <th><b>Accept</b></th>
+        <th><b>Reject</b></th>
+        </thead>
+        <tbody>
+        {% for i in r %}
+        <td>{{i.name}}</td>
+        <td><img src="{{ i.photo.url }} "height=100px width=100px"" class="view-image" ></td>
+        <td><img src="{{ i.cv.url }} "height=100px width=100px"" class="view-image" ></td>
+        <td><img src="{{ i.quali.url }} "height=100px width=100px"" class="view-image" ></td>
+        <td>{{i.action}}</td>
+        <td>
+            <form method="POST" action="update">
+                {% csrf_token %}
+                <input type="text" value="{{i.username}}" name="b1" hidden="">
+                <input type="submit" value="Accept">
+            </form>
+        </td>
+        <td>
+            <form method="POST" action="delete">
+                {% csrf_token %}
+                <input type="text" value="{{i.name}}" name="b2" hidden="">
+                <input type="submit" value="Reject">
+            </form>
+        </td>
+        </tbody>
+        {% endfor %}
+    </table>
+    <br>
+</div>
+<script>
+
+    const imageElements = document.querySelectorAll('.view-image');
+
+
+    imageElements.forEach(image => {
+        image.addEventListener('click', function() {
+            // Open a new tab/window with the image
+            window.open(this.src, '_blank');
+        });
+    });
+</script>
+
+</body>
+</html>
